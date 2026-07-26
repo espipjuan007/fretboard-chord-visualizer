@@ -4,50 +4,11 @@ A responsive, framework-free guitar chord and harmony explorer. Use the 22-fret 
 playable voicings, then switch to the interactive Circle of Fifths to hear keys, diatonic
 chords, and common progressions.
 
-## Run locally
-
-```bash
-npm run serve
-```
-
-The command prints two addresses. Use <http://localhost:4173> on the Mac and open the printed
-`.local` address on an iPhone connected to the same Wi-Fi. On this Mac, the stable address is:
-
-<http://juans-macbook-pro-2.local:4173>
-
-Use that `.local` address—not the numeric `192.168.x.x` address—before choosing **Add to Home
-Screen**. The Bonjour hostname stays the same when the router assigns the Mac a different IP.
-The Mac must remain awake, connected to the same Wi-Fi, and running `npm run serve`.
-
-The app has no runtime dependencies and uses native ES modules, so it must be viewed through
-the local server rather than by double-clicking `index.html`.
-
-## Publish with GitHub Pages
-
-The included GitHub Actions workflow tests and publishes the app whenever `main` is pushed.
-GitHub Pages provides a stable HTTPS address suitable for **Add to Home Screen** on iPhone.
-
-1. Create a public GitHub repository named `fretboard-chord-visualizer`.
-2. Push this project to the repository's `main` branch.
-3. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
-4. Open the **Actions** tab and wait for **Deploy to GitHub Pages** to finish.
+## Published with GitHub Pages
 
 The live app is available at:
 
 [https://espipjuan007.github.io/fretboard-chord-visualizer/](https://espipjuan007.github.io/fretboard-chord-visualizer/)
-
-Every later push to `main` runs the tests and updates the published app automatically. All
-browser assets use relative URLs, so the project works correctly at the repository subpath.
-
-## Test
-
-```bash
-npm test
-```
-
-Tests use Node's built-in test runner and cover fretboard pitch math, chord spelling, inversion
-classification, key signatures, diatonic harmony, audio scheduling, voicing constraints,
-deduplication, barres, and thumb assignments.
 
 ## Interaction
 
