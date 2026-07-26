@@ -4,34 +4,13 @@ A responsive, framework-free guitar chord and harmony explorer. Use the 22-fret 
 playable voicings, then switch to the interactive Circle of Fifths to hear keys, diatonic
 chords, and common progressions.
 
-## Publish with GitHub Pages
-
-The included GitHub Actions workflow tests and publishes the app whenever `main` is pushed.
-GitHub Pages provides a stable HTTPS address suitable for **Add to Home Screen** on iPhone.
-
-1. Create a public GitHub repository named `fretboard-chord-visualizer`.
-2. Push this project to the repository's `main` branch.
-3. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
-4. Open the **Actions** tab and wait for **Deploy to GitHub Pages** to finish.
+## Published with GitHub Pages
 
 The live address will be:
 
 ```text
-https://YOUR-USERNAME.github.io/fretboard-chord-visualizer/
+https://espipjuan007.github.io/fretboard-chord-visualizer/
 ```
-
-Every later push to `main` runs the tests and updates the published app automatically. All
-browser assets use relative URLs, so the project works correctly at the repository subpath.
-
-## Test
-
-```bash
-npm test
-```
-
-Tests use Node's built-in test runner and cover fretboard pitch math, chord spelling, inversion
-classification, key signatures, diatonic harmony, audio scheduling, voicing constraints,
-deduplication, barres, and thumb assignments.
 
 ## Interaction
 
