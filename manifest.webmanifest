@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Fretboard Chord Visualizer",
+  "short_name": "Fretboard",
+  "description": "Explore guitar voicings, keys, diatonic harmony, and chord progressions.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c0c0d",
+  "theme_color": "#11100f",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

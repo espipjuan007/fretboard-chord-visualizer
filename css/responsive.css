@@ -1,0 +1,154 @@
+@media (min-width: 43rem) {
+  .app-shell {
+    padding-top: 0.8rem;
+  }
+
+  .control-panel__body {
+    grid-template-columns: minmax(17rem, 1fr) minmax(16rem, 0.8fr);
+    align-items: end;
+    padding-inline: 0.9rem;
+  }
+
+  .chord-details {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(12rem, 1fr) minmax(14rem, 0.85fr) minmax(14rem, 0.85fr);
+    align-items: end;
+  }
+
+  .circle-control-panel__body {
+    grid-template-columns: minmax(11rem, 1fr) minmax(11rem, 1fr) minmax(9rem, 0.7fr);
+    align-items: end;
+  }
+
+  .hear-scale-button {
+    grid-column: auto;
+  }
+
+}
+
+@media (min-width: 64rem) {
+  .control-panel__body {
+    grid-template-columns: minmax(20rem, 0.8fr) minmax(18rem, 0.65fr) minmax(32rem, 1.4fr);
+    align-items: end;
+  }
+
+  .chord-details {
+    grid-column: 3;
+    grid-template-columns: 0.75fr 1.35fr 0.9fr;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .circle-control-panel__body {
+    grid-template-columns: minmax(11rem, 1fr) minmax(11rem, 1fr) minmax(9rem, 0.7fr);
+  }
+
+}
+
+@media (max-width: 30rem) {
+  .control-summary {
+    gap: 0.45rem;
+  }
+
+  .app-brand h1 span {
+    display: none !important;
+  }
+
+  .tool-tabs button {
+    padding-inline: 0.52rem;
+  }
+
+  .progression-toolbar {
+    grid-template-columns: repeat(2, auto) minmax(7rem, 1fr);
+  }
+
+  .panel-toggle > span:first-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .panel-toggle {
+    width: 2.5rem;
+    padding-inline: 0;
+  }
+
+  .loop-field {
+    grid-column: 1 / -1;
+    min-height: 1.8rem;
+  }
+}
+
+@media (max-width: 23rem) {
+  :root {
+    --marker-size: 2.15rem;
+  }
+
+  .panel-toggle > span:first-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .panel-toggle {
+    width: 2.5rem;
+    padding-inline: 0;
+  }
+
+  .control-summary {
+    gap: 0.4rem;
+  }
+
+  .app-brand h1 {
+    display: none;
+  }
+
+  .tool-tab__full-label {
+    display: none;
+  }
+
+  .tool-tab__short-label {
+    display: inline;
+  }
+
+  .circle-key-button {
+    width: 2.75rem;
+  }
+
+  .circle-key-button--minor {
+    width: 2.4rem;
+  }
+
+  .progression-tray {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-border: rgba(255, 255, 255, 0.35);
+    --color-border-strong: rgba(255, 255, 255, 0.6);
+    --color-muted: #d4d0ca;
+  }
+
+  .marker {
+    opacity: 0.95;
+  }
+}

@@ -1,0 +1,559 @@
+.fretboard-scroll {
+  min-height: 0;
+  max-height: none;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-color: rgba(243, 191, 104, 0.5) rgba(255, 255, 255, 0.04);
+  scrollbar-width: thin;
+  background: #120c09;
+}
+
+.fretboard-stage {
+  width: 100%;
+  min-height: 100%;
+  padding:
+    0
+    clamp(0.45rem, 3vw, 1.5rem)
+    max(1.25rem, env(safe-area-inset-bottom));
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.35), transparent 10%, transparent 90%, rgba(0, 0, 0, 0.35)),
+    linear-gradient(#1a100c, #0f0a08);
+}
+
+.fretboard {
+  position: relative;
+  width: min(100%, 42rem);
+  margin-inline: auto;
+  padding-inline: clamp(1.5rem, 8vw, 3.5rem);
+}
+
+.string-head {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  min-height: 4.35rem;
+  border-bottom: clamp(0.32rem, 1.7vw, 0.52rem) solid var(--color-nut);
+  background:
+    linear-gradient(180deg, rgba(20, 13, 10, 0.98), rgba(42, 25, 18, 0.97)),
+    var(--color-neck-dark);
+  box-shadow: 0 0.7rem 1.1rem rgba(0, 0, 0, 0.36);
+}
+
+.string-head::before {
+  position: absolute;
+  right: 0;
+  bottom: -0.55rem;
+  left: 0;
+  height: 0.4rem;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.3);
+  content: "";
+  filter: blur(0.2rem);
+}
+
+.string-status {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0.45rem 0.1rem;
+}
+
+.string-status::after {
+  position: absolute;
+  top: 1.8rem;
+  bottom: -0.52rem;
+  left: 50%;
+  width: var(--string-width);
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg, #4e4e4c 0 18%, #dfdcd3 40%, #767673 65%, #323331 100%);
+  box-shadow: 0 0 0.13rem rgba(0, 0, 0, 0.8);
+  content: "";
+  transform: translateX(-50%);
+}
+
+.string-status__name {
+  align-self: start;
+  color: var(--color-muted);
+  font-size: 0.62rem;
+  font-weight: 800;
+}
+
+.string-status__state {
+  z-index: 1;
+  display: grid;
+  width: 1.55rem;
+  height: 1.55rem;
+  place-items: center;
+  margin-top: 0.15rem;
+  border-radius: 50%;
+  color: var(--color-text);
+  font-size: 0.78rem;
+  font-weight: 850;
+  background: rgba(10, 8, 7, 0.72);
+}
+
+.string-status__state[data-state="open"] {
+  border: 1px solid var(--color-success);
+  color: var(--color-success);
+}
+
+.string-status__state[data-state="muted"] {
+  color: #e89a92;
+}
+
+.string-status__state[data-state="fretted"] {
+  color: transparent;
+  background: transparent;
+}
+
+.fret-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  min-height: var(--fret-height);
+  border-bottom: clamp(0.14rem, 0.65vw, 0.22rem) solid var(--color-fret);
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.28), transparent 7%, transparent 93%, rgba(0, 0, 0, 0.3)),
+    repeating-linear-gradient(
+      87deg,
+      rgba(255, 255, 255, 0.018) 0 1px,
+      transparent 1px 5px,
+      rgba(0, 0, 0, 0.045) 5px 7px
+    ),
+    linear-gradient(100deg, #543427, #3a2118 48%, #4b2d21);
+  box-shadow: inset 0 -0.2rem 0.35rem rgba(0, 0, 0, 0.45);
+}
+
+.fret-row::after {
+  position: absolute;
+  right: 0;
+  bottom: -0.3rem;
+  left: 0;
+  z-index: 5;
+  height: 0.25rem;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.28);
+  content: "";
+  filter: blur(0.12rem);
+}
+
+.fret-number {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 0.5rem);
+  color: #817970;
+  font-family: var(--font-display);
+  font-size: clamp(0.66rem, 2.6vw, 0.78rem);
+  font-weight: 800;
+  transform: translateY(-50%);
+}
+
+.fret-cell {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  min-width: 0;
+  place-items: center;
+}
+
+.fret-cell::before {
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  z-index: -1;
+  width: var(--string-width);
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.15) 0 2px, transparent 2px 4px),
+    linear-gradient(90deg, #41413f 0 17%, #e1ddd2 40%, #747471 65%, #2d2e2d 100%);
+  box-shadow: 0 0 0.14rem rgba(0, 0, 0, 0.9);
+  content: "";
+  transform: translateX(-50%);
+}
+
+.fret-inlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: clamp(0.66rem, 3.6vw, 1rem);
+  height: clamp(0.66rem, 3.6vw, 1rem);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 28%, #ffffff 0 22%, #f5f2eb 42%, #d8d3ca 72%, #aaa49b 100%);
+  box-shadow:
+    0 0 0.35rem rgba(255, 255, 255, 0.5),
+    inset 0 0 0.22rem rgba(255, 255, 255, 0.75);
+  transform: translate(-50%, -50%);
+}
+
+.fret-inlay--double::before,
+.fret-inlay--double::after {
+  position: absolute;
+  top: 50%;
+  width: var(--double-inlay-size);
+  height: var(--double-inlay-size);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 28%, #ffffff 0 22%, #f5f2eb 42%, #d8d3ca 72%, #aaa49b 100%);
+  content: "";
+  box-shadow:
+    0 0 0.35rem rgba(255, 255, 255, 0.5),
+    inset 0 0 0.22rem rgba(255, 255, 255, 0.75);
+  transform: translateY(-50%);
+}
+
+.fret-inlay--double {
+  width: clamp(4rem, 24vw, 7rem);
+  height: var(--double-inlay-size);
+  border: 0;
+  background: none;
+  box-shadow: none;
+  --double-inlay-size: clamp(0.72rem, 3.6vw, 1rem);
+}
+
+.fret-inlay--double::before {
+  left: 0;
+}
+
+.fret-inlay--double::after {
+  right: 0;
+}
+
+.marker {
+  position: relative;
+  z-index: 8;
+  display: grid;
+  width: var(--marker-size);
+  height: var(--marker-size);
+  place-items: center;
+  padding: 0;
+  border: 0.16rem solid rgba(120, 213, 197, 0.78);
+  border-radius: 50%;
+  cursor: pointer;
+  color: transparent;
+  font-size: clamp(0.59rem, 2.7vw, 0.77rem);
+  font-weight: 850;
+  line-height: 1;
+  background: rgba(25, 21, 18, 0.9);
+  box-shadow: 0 0.22rem 0.5rem rgba(0, 0, 0, 0.5);
+  opacity: 0.68;
+  transition:
+    transform 160ms ease,
+    opacity 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.marker:hover {
+  z-index: 10;
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.marker.is-active {
+  z-index: 11;
+  color: #16100c;
+  border-color: rgba(255, 255, 255, 0.9);
+  background: var(--color-accent);
+  box-shadow:
+    0 0 0 0.1rem rgba(243, 191, 104, 0.88),
+    0 0 1.15rem 0.18rem rgba(243, 191, 104, 0.72),
+    0 0.3rem 0.6rem rgba(0, 0, 0, 0.55);
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.fretboard-card.is-full-neck .fretboard-scroll {
+  overflow: hidden;
+}
+
+.fretboard-card.is-full-neck .fretboard-stage {
+  height: 100%;
+}
+
+.fretboard.is-full-neck {
+  width: min(78%, 20rem);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding-inline: clamp(1.15rem, 5vw, 1.6rem);
+  --marker-size: clamp(0.88rem, 4vw, 1.3rem);
+}
+
+.fretboard.is-full-neck .string-head {
+  flex: 0 0 3.1rem;
+  min-height: 3.1rem;
+}
+
+.fretboard.is-full-neck .fret-row {
+  min-height: 0;
+  flex: 1 1 0;
+}
+
+.fretboard.is-full-neck .string-status {
+  padding-top: 0.25rem;
+}
+
+.fretboard.is-full-neck .string-status::after {
+  top: 1.45rem;
+}
+
+.fretboard.is-full-neck .string-status__name {
+  font-size: 0.49rem;
+}
+
+.fretboard.is-full-neck .string-status__state {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.05rem;
+  font-size: 0.55rem;
+}
+
+.fretboard.is-full-neck .fret-number {
+  font-size: 0.5rem;
+}
+
+.fretboard.is-full-neck .marker {
+  border-width: 0.1rem;
+  font-size: 0.46rem;
+  box-shadow: 0 0.12rem 0.25rem rgba(0, 0, 0, 0.5);
+}
+
+.fretboard.is-full-neck .marker.is-active {
+  box-shadow:
+    0 0 0 0.07rem rgba(255, 255, 255, 0.8),
+    0 0 0.55rem rgba(243, 191, 104, 0.75);
+}
+
+.fretboard.is-full-neck .fret-inlay {
+  width: 0.45rem;
+  height: 0.45rem;
+}
+
+.fretboard.is-full-neck .fret-inlay--double {
+  width: clamp(2.25rem, 18%, 4rem);
+  height: 0.45rem;
+  --double-inlay-size: 0.45rem;
+}
+
+.empty-state {
+  display: grid;
+  min-height: 18rem;
+  place-items: center;
+  padding: 2rem;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+/* Desktop and landscape devices read more naturally with the nut at left. */
+@media (min-width: 64rem), (orientation: landscape) and (min-width: 35rem) {
+  .fretboard-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    touch-action: pan-x;
+  }
+
+  .fretboard-stage {
+    display: flex;
+    width: max-content;
+    min-width: 100%;
+    height: 100%;
+    min-height: 0;
+    align-items: center;
+    padding:
+      clamp(0.55rem, 2vh, 1rem)
+      clamp(0.7rem, 2vw, 1.5rem)
+      max(clamp(0.55rem, 2vh, 1rem), env(safe-area-inset-bottom));
+    background:
+      linear-gradient(180deg, rgba(0, 0, 0, 0.35), transparent 12%, transparent 88%, rgba(0, 0, 0, 0.35)),
+      linear-gradient(90deg, #1a100c, #0f0a08);
+  }
+
+  .fretboard {
+    width: max-content;
+    min-width: 100%;
+    height: min(100%, 28rem);
+    display: flex;
+    flex-direction: row;
+    margin: auto;
+    padding: clamp(1.35rem, 5vh, 2.1rem) 0;
+    --marker-size: clamp(1.75rem, 7vh, 2.65rem);
+  }
+
+  .string-head {
+    position: sticky;
+    top: auto;
+    left: 0;
+    display: flex;
+    flex: 0 0 4.25rem;
+    flex-direction: column-reverse;
+    min-height: 0;
+    border-right: clamp(0.32rem, 0.75vw, 0.52rem) solid var(--color-nut);
+    border-bottom: 0;
+    background:
+      linear-gradient(90deg, rgba(20, 13, 10, 0.98), rgba(42, 25, 18, 0.97)),
+      var(--color-neck-dark);
+    box-shadow: 0.7rem 0 1.1rem rgba(0, 0, 0, 0.36);
+  }
+
+  .string-head::before {
+    top: 0;
+    right: -0.55rem;
+    bottom: 0;
+    left: auto;
+    width: 0.4rem;
+    height: auto;
+  }
+
+  .string-status {
+    min-height: 0;
+    flex: 1 1 0;
+    grid-template-columns: 1.45rem 1fr;
+    place-items: center;
+    padding: 0.08rem 0.2rem;
+  }
+
+  .string-status::after {
+    top: 50%;
+    right: -0.52rem;
+    bottom: auto;
+    left: 1.7rem;
+    width: auto;
+    height: var(--string-width);
+    background:
+      linear-gradient(180deg, #4e4e4c 0 18%, #dfdcd3 40%, #767673 65%, #323331 100%);
+    transform: translateY(-50%);
+  }
+
+  .string-status__name {
+    align-self: center;
+    font-size: 0.58rem;
+  }
+
+  .string-status__state {
+    width: 1.4rem;
+    height: 1.4rem;
+    margin-top: 0;
+    font-size: 0.7rem;
+  }
+
+  .fret-row {
+    display: flex;
+    height: auto;
+    min-width: var(--fret-height);
+    min-height: 0;
+    flex: 0 0 var(--fret-height);
+    flex-direction: column-reverse;
+    border-right: clamp(0.14rem, 0.3vw, 0.22rem) solid var(--color-fret);
+    border-bottom: 0;
+    background:
+      linear-gradient(180deg, rgba(0, 0, 0, 0.28), transparent 7%, transparent 93%, rgba(0, 0, 0, 0.3)),
+      repeating-linear-gradient(
+        3deg,
+        rgba(255, 255, 255, 0.018) 0 1px,
+        transparent 1px 5px,
+        rgba(0, 0, 0, 0.045) 5px 7px
+      ),
+      linear-gradient(170deg, #543427, #3a2118 48%, #4b2d21);
+    box-shadow: inset -0.2rem 0 0.35rem rgba(0, 0, 0, 0.45);
+  }
+
+  .fret-row::after {
+    top: 0;
+    right: -0.3rem;
+    bottom: 0;
+    left: auto;
+    width: 0.25rem;
+    height: auto;
+  }
+
+  .fret-number {
+    top: calc(100% + 0.4rem);
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .fret-cell::before {
+    inset-block: auto;
+    inset-inline: 0;
+    top: 50%;
+    width: auto;
+    height: var(--string-width);
+    background:
+      repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.15) 0 2px, transparent 2px 4px),
+      linear-gradient(180deg, #41413f 0 17%, #e1ddd2 40%, #747471 65%, #2d2e2d 100%);
+    transform: translateY(-50%);
+  }
+
+  .fret-cell {
+    min-height: 0;
+    flex: 1 1 0;
+  }
+
+  .fretboard.is-full-neck {
+    width: 100%;
+    min-width: 100%;
+    height: min(100%, 28rem);
+    flex-direction: row;
+    padding: clamp(1.15rem, 4vh, 1.7rem) 0;
+  }
+
+  .fretboard.is-full-neck .string-head {
+    flex: 0 0 3.25rem;
+    min-height: 0;
+  }
+
+  .fretboard.is-full-neck .fret-row {
+    min-width: 0;
+    min-height: 0;
+    flex: 1 1 0;
+  }
+
+  .fretboard.is-full-neck .string-status {
+    padding: 0.05rem 0.1rem;
+  }
+
+  .fretboard.is-full-neck .string-status::after {
+    top: 50%;
+    left: 1.25rem;
+  }
+
+  .fretboard.is-full-neck .string-status__state {
+    margin-top: 0;
+  }
+
+  .fretboard.is-full-neck .fret-inlay--double {
+    width: var(--double-inlay-size);
+    height: clamp(4rem, 38%, 8rem);
+    --double-inlay-size: clamp(0.58rem, 1.2vw, 0.85rem);
+  }
+
+  .fret-inlay--double {
+    width: var(--double-inlay-size);
+    height: clamp(4rem, 38%, 8rem);
+  }
+
+  .fret-inlay--double::before,
+  .fret-inlay--double::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .fret-inlay--double::before {
+    top: 0;
+  }
+
+  .fret-inlay--double::after {
+    top: auto;
+    right: auto;
+    bottom: 0;
+  }
+}
