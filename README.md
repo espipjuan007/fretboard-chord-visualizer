@@ -32,11 +32,9 @@ GitHub Pages provides a stable HTTPS address suitable for **Add to Home Screen**
 3. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
 4. Open the **Actions** tab and wait for **Deploy to GitHub Pages** to finish.
 
-The live address will be:
+The live app is available at:
 
-```text
-https://YOUR-USERNAME.github.io/fretboard-chord-visualizer/
-```
+[https://espipjuan007.github.io/fretboard-chord-visualizer/](https://espipjuan007.github.io/fretboard-chord-visualizer/)
 
 Every later push to `main` runs the tests and updates the published app automatically. All
 browser assets use relative URLs, so the project works correctly at the repository subpath.
