@@ -1,7 +1,7 @@
 # Fretboard Chord Visualizer
 
-A responsive, framework-free guitar chord and harmony explorer. Use the 22-fret neck to study
-playable voicings, then switch to the interactive Circle of Fifths to hear keys, diatonic
+A responsive and interactive mobile and and desktop web app. Use the 22-fret neck to study
+playable chord voicings, then switch to the interactive Circle of Fifths to hear keys, diatonic
 chords, and common progressions.
 
 ## Published with GitHub Pages
@@ -9,6 +9,8 @@ chords, and common progressions.
 The live app is available at:
 
 [https://espipjuan007.github.io/fretboard-chord-visualizer/](https://espipjuan007.github.io/fretboard-chord-visualizer/)
+
+This can be "saved to homescreen" to be used as a mobile web app.
 
 ## Interaction
 
